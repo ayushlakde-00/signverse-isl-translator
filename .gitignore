@@ -1,0 +1,51 @@
+# --- Python / Backend ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+instance/
+*.db
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# --- Node / Frontend ---
+node_modules/
+frontend/build/
+frontend/dist/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- AI Models (large binaries, downloaded at runtime) ---
+ai/models/*.bin
+ai/models/*.pt
+ai/models/**/pytorch_model.bin
+**/__hf_cache__/
+.cache/huggingface/
+
+# --- Env / Secrets ---
+.env
+.env.local
+*.pem
+*.key
+
+# --- Docker ---
+docker/*.log
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Reports/exports (generated, not committed) ---
+reports/*.pdf
+!reports/.gitkeep

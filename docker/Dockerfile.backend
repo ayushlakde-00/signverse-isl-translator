@@ -1,0 +1,41 @@
+# --- Backend: Flask + AI/NLP stack ---
+FROM python:3.11-slim AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# System deps needed by torch/spacy/language-tool-python (needs a JRE)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    default-jre-headless \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt \
+    && python -m spacy download en_core_web_sm \
+    && python -m nltk.downloader punkt averaged_perceptron_tagger wordnet -d /usr/local/nltk_data
+
+ENV NLTK_DATA=/usr/local/nltk_data
+
+COPY backend/ ./backend/
+COPY ai/ ./ai/
+COPY database/ ./database/
+
+# Run as a non-root user (security hardening — a compromised process
+# shouldn't have root inside the container even though containers are
+# already isolated from the host).
+RUN groupadd -r islapp && useradd -r -g islapp -d /app islapp \
+    && mkdir -p /app/instance /app/backend/logs \
+    && chown -R islapp:islapp /app
+USER islapp
+
+EXPOSE 5000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
+  CMD curl -f http://localhost:5000/api/health || exit 1
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "120", "backend.wsgi:app"]

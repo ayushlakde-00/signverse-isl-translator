@@ -1,0 +1,1842 @@
+2026-07-18 22:16:36 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 22:22:30 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:32 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:33 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:33 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:33 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:34 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:34 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:34 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:34 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:22:34 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlite3.OperationalError: unable to open database file
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2261, in _execute_internal
+    conn = self._connection_for_bind(bind)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2113, in _connection_for_bind
+    return trans._connection_for_bind(engine, execution_options)
+  File "<string>", line 2, in _connection_for_bind
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 1191, in _connection_for_bind
+    conn = bind.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3295, in connect
+    return self._connection_cls(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2450, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 144, in __init__
+    self._dbapi_connection = engine.raw_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 3319, in raw_connection
+    return self.pool.connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 178, in _do_get
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\impl.py", line 176, in _do_get
+    return self._create_connection()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:44:50 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 22:45:34 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 22:54:56 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 22:58:53 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush21', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:58:57 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush21', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:58:57 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush21', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 22:58:58 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush21', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 23:03:04 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 23:14:29 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 23:15:35 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 23:17:10 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush123', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 23:17:12 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush123', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 23:17:24 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.OperationalError: no such table: users
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\auth.py", line 49, in register
+    if db.session.query(User.id).filter_by(username=data["username"]).first():
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2766, in first
+    return self.limit(1)._iter().first()  # type: ignore
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\query.py", line 2864, in _iter
+    result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2373, in execute
+    return self._execute_internal(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\orm\context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1988, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\base.py", line 1969, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: users
+[SQL: SELECT users.id AS users_id 
+FROM users 
+WHERE users.username = ?
+ LIMIT ? OFFSET ?]
+[parameters: ('ayush123', 1, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-18 23:31:33 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 23:33:06 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 23:35:15 | INFO     | isl_translator | SymSpell dictionary loaded.
+2026-07-18 23:35:16 | WARNING  | isl_translator | LanguageTool unavailable, grammar correction disabled: No java install detected. Please install java to use language-tool-python.
+2026-07-18 23:35:16 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:35:16 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:35:21 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:35:21 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:37:54 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:37:54 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:37:56 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:37:56 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:37:56 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:37:56 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:38:05 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:38:05 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:38:05 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:38:05 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:38:05 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:38:05 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:38:08 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:38:08 | ERROR    | isl_translator | Unhandled exception
+Traceback (most recent call last):
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_jwt_extended\view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\flask_limiter\extension.py", line 1303, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\api\translation.py", line 37, in create_translation
+    result = run_translation_pipeline(data["input_text"]).to_dict()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\backend\app\services\translation_pipeline.py", line 55, in run_translation_pipeline
+    gloss_result = generate_gloss(normalized_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\engine.py", line 61, in generate_gloss
+    rule_result = generate_rule_based_gloss(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\gloss\rule_based.py", line 160, in generate_rule_based_gloss
+    clause_texts = simplify_and_split(english_text)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 63, in simplify_and_split
+    nlp = get_nlp()
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\ai\nlp\linguistic_pipeline.py", line 20, in get_nlp
+    _nlp_instance = spacy.load(model_name)
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\__init__.py", line 51, in load
+    return util.load_model(
+  File "C:\Users\ayush\Downloads\isl-translator-FINAL\isl-translator\venv\lib\site-packages\spacy\util.py", line 472, in load_model
+    raise IOError(Errors.E050.format(name=name))
+OSError: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+2026-07-18 23:44:37 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-18 23:48:47 | INFO     | isl_translator | SymSpell dictionary loaded.
+2026-07-18 23:48:47 | WARNING  | isl_translator | LanguageTool unavailable, grammar correction disabled: No java install detected. Please install java to use language-tool-python.
+2026-07-18 23:48:47 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-18 23:48:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'U' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:49:22 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'S' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'P' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'L' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-18 23:50:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-18 23:52:30 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:03:43 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'W' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'A' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:11:42 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:16:41 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-19 00:27:22 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-19 00:28:26 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:28:26 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:28:26 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:28:33 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:28:33 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:28:33 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:28:45 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:28:45 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-19 00:28:45 | WARNING  | isl_translator | No fingerspelling clip found for letter 'S' — skipping.
+2026-07-19 00:28:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:28:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'I' — skipping.
+2026-07-19 00:28:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'S' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:29:49 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.
+2026-07-19 00:30:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:30:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:30:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:31:14 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.
+2026-07-19 00:31:24 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:31:24 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:31:24 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:31:36 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:31:36 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:31:36 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:32:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:32:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:32:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:32:48 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:32:50 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:32:50 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:32:50 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:32:50 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:32:56 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 00:32:56 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:32:58 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 00:32:58 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:33:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 00:33:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:33:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 00:33:00 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:33:01 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 00:33:01 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:33:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.
+2026-07-19 00:35:31 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 00:35:31 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 00:35:31 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 00:58:45 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-19 01:00:34 | INFO     | isl_translator | SymSpell dictionary loaded.
+2026-07-19 01:00:34 | WARNING  | isl_translator | LanguageTool unavailable, grammar correction disabled: No java install detected. Please install java to use language-tool-python.
+2026-07-19 01:00:34 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 01:03:38 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 01:03:44 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 01:03:59 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.
+2026-07-19 01:04:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 01:04:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 01:04:29 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 10:09:26 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-19 10:11:29 | INFO     | isl_translator | SymSpell dictionary loaded.
+2026-07-19 10:11:30 | WARNING  | isl_translator | LanguageTool unavailable, grammar correction disabled: No java install detected. Please install java to use language-tool-python.
+2026-07-19 10:11:30 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-19 10:15:02 | INFO     | isl_translator | Loading MarianMT model 'Helsinki-NLP/opus-mt-hi-en' (first use, one-time cost)...
+2026-07-19 10:16:19 | INFO     | isl_translator | Loading MarianMT model 'Helsinki-NLP/opus-mt-hi-en' (first use, one-time cost)...
+2026-07-19 10:16:19 | INFO     | isl_translator | MarianMT model 'Helsinki-NLP/opus-mt-hi-en' loaded successfully.
+2026-07-19 10:16:25 | INFO     | isl_translator | MarianMT model 'Helsinki-NLP/opus-mt-hi-en' loaded successfully.
+2026-07-19 10:23:46 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 10:23:46 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 10:23:46 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:23:46 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 10:24:07 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 10:24:07 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 10:24:07 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:24:21 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 10:24:21 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 10:24:21 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:25:02 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:25:02 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 10:25:02 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 10:25:02 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 10:25:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:25:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 10:25:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 10:25:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'Y' — skipping.
+2026-07-19 10:32:21 | INFO     | isl_translator | Loading MarianMT model 'Helsinki-NLP/opus-mt-mr-en' (first use, one-time cost)...
+2026-07-19 10:32:44 | INFO     | isl_translator | Loading MarianMT model 'Helsinki-NLP/opus-mt-mr-en' (first use, one-time cost)...
+2026-07-19 10:34:20 | INFO     | isl_translator | Loading MarianMT model 'Helsinki-NLP/opus-mt-mr-en' (first use, one-time cost)...
+2026-07-19 10:34:52 | INFO     | isl_translator | Loading MarianMT model 'Helsinki-NLP/opus-mt-mr-en' (first use, one-time cost)...
+2026-07-19 10:35:16 | INFO     | isl_translator | MarianMT model 'Helsinki-NLP/opus-mt-mr-en' loaded successfully.
+2026-07-19 10:35:17 | WARNING  | isl_translator | No fingerspelling clip found for letter 'G' — skipping.
+2026-07-19 10:35:17 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 10:35:17 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:35:54 | INFO     | isl_translator | MarianMT model 'Helsinki-NLP/opus-mt-mr-en' loaded successfully.
+2026-07-19 10:35:56 | WARNING  | isl_translator | No fingerspelling clip found for letter 'G' — skipping.
+2026-07-19 10:35:56 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 10:35:56 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 10:35:57 | INFO     | isl_translator | MarianMT model 'Helsinki-NLP/opus-mt-mr-en' loaded successfully.
+2026-07-19 10:35:57 | INFO     | isl_translator | MarianMT model 'Helsinki-NLP/opus-mt-mr-en' loaded successfully.
+2026-07-19 15:44:19 | INFO     | backend.app | ISL Translator backend created (env=development)
+2026-07-19 15:46:13 | INFO     | isl_translator | SymSpell dictionary loaded.
+2026-07-19 15:46:14 | WARNING  | isl_translator | LanguageTool unavailable, grammar correction disabled: No java install detected. Please install java to use language-tool-python.
+2026-07-19 15:46:14 | INFO     | isl_translator | Loading spaCy model 'en_core_web_sm'...
+2026-07-19 15:46:18 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 15:46:18 | WARNING  | isl_translator | No fingerspelling clip found for letter 'M' — skipping.
+2026-07-19 15:46:18 | WARNING  | isl_translator | No fingerspelling clip found for letter 'E' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'F' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'O' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'R' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'T' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'H' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'N' — skipping.
+2026-07-19 15:47:06 | WARNING  | isl_translator | No fingerspelling clip found for letter 'K' — skipping.

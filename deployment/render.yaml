@@ -1,0 +1,44 @@
+# Render Blueprint (render.com)
+# Deploys the backend as a web service. Apply via the Render dashboard:
+# New -> Blueprint -> point at this repo -> Render reads this file automatically.
+#
+# IMPORTANT — database note: Render's native `databases:` blueprint field
+# provisions PostgreSQL, not MySQL, and this project's `database/schema.sql`
+# uses MySQL-specific JSON functions (JSON_OBJECT/JSON_ARRAY) that will NOT
+# run unmodified on Postgres. Two accurate options:
+#   (a) Use an external managed MySQL (PlanetScale, AWS RDS, DigitalOcean
+#       Managed MySQL, etc.) and set DATABASE_URL manually below (the
+#       `sync: false` env vars are set in the Render dashboard, not this file).
+#   (b) Adapt database/schema.sql's JSON_OBJECT()/JSON_ARRAY() calls to
+#       Postgres's jsonb_build_object()/jsonb_build_array() and switch
+#       requirements.txt's PyMySQL for psycopg2-binary, then use Render's
+#       native Postgres via `fromDatabase` — not done by default here to
+#       avoid silently shipping a config that fails on first deploy.
+#
+# The frontend is intentionally NOT deployed here — see deployment/vercel.json.
+
+services:
+  - type: web
+    name: isl-translator-backend
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile.backend
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false  # set manually in the Render dashboard — see database note above
+      - key: CORS_ORIGINS
+        value: https://your-frontend-domain.vercel.app
+      - key: ANTHROPIC_API_KEY
+        sync: false  # set manually if using the LLM-assisted gloss path
+      - key: HF_HOME
+        value: /app/ai/models/__hf_cache__
+      - key: LOG_LEVEL
+        value: INFO

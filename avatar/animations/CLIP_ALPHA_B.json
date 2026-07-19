@@ -1,0 +1,117 @@
+{
+  "name": "CLIP_ALPHA_B",
+  "duration_ms": 400,
+  "loopable": false,
+  "bones": {
+    "right_thumb1": [
+      {
+        "t": 0,
+        "rot": [
+          75,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_index1": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_index2": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_middle1": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_middle2": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_ring1": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_ring2": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_pinky1": [
+      {
+        "t": 0,
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_pinky2": [
+      {
+        "t": 0,
+        "rot": [
+          0.0,
+          0,
+          0
+        ]
+      }
+    ],
+    "right_upper_arm": [
+      {
+        "t": 0,
+        "rot": [
+          -70,
+          0,
+          10
+        ]
+      }
+    ],
+    "right_forearm": [
+      {
+        "t": 0,
+        "rot": [
+          -40,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

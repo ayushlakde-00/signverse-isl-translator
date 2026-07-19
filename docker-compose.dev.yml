@@ -1,0 +1,9 @@
+# Lightweight dev override — SQLite instead of MySQL, no db service.
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up backend frontend
+services:
+  backend:
+    environment:
+      - DATABASE_URL=sqlite:///instance/isl_dev.db
+      - FLASK_ENV=development
+      - DEBUG=True
+    depends_on: []

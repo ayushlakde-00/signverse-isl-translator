@@ -1,0 +1,67 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: isl-backend
+    env_file: .env
+    environment:
+      - DATABASE_URL=mysql+pymysql://isl_user:${MYSQL_PASSWORD:-islpassword}@db:3306/isl_translator
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ai_models_cache:/app/ai/models/__hf_cache__
+      - backend_instance:/app/instance
+    networks:
+      - isl-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: isl-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - isl-network
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    container_name: isl-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpassword}
+      - MYSQL_DATABASE=isl_translator
+      - MYSQL_USER=isl_user
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-islpassword}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - isl-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  ai_models_cache:
+  backend_instance:
+
+networks:
+  isl-network:
+    driver: bridge
